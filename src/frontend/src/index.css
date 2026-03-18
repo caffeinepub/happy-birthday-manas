@@ -1,0 +1,151 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Parisienne&family=Figtree:wght@300;400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    --background: 0.96 0.012 5;
+    --foreground: 0.2 0.02 15;
+    --card: 0.97 0.008 5;
+    --card-foreground: 0.2 0.02 15;
+    --popover: 0.97 0.008 5;
+    --popover-foreground: 0.2 0.02 15;
+    --primary: 0.36 0.135 12;
+    --primary-foreground: 0.96 0.01 5;
+    --secondary: 0.94 0.022 5;
+    --secondary-foreground: 0.36 0.135 12;
+    --muted: 0.91 0.018 8;
+    --muted-foreground: 0.52 0.045 10;
+    --accent: 0.72 0.095 65;
+    --accent-foreground: 0.2 0.02 15;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.88 0.025 8;
+    --input: 0.88 0.025 8;
+    --ring: 0.62 0.118 5;
+    --chart-1: 0.36 0.135 12;
+    --chart-2: 0.62 0.118 5;
+    --chart-3: 0.72 0.095 65;
+    --chart-4: 0.48 0.095 8;
+    --chart-5: 0.82 0.065 5;
+    --sidebar: 0.94 0.022 5;
+    --sidebar-foreground: 0.2 0.02 15;
+    --sidebar-primary: 0.36 0.135 12;
+    --sidebar-primary-foreground: 0.96 0.01 5;
+    --sidebar-accent: 0.91 0.018 8;
+    --sidebar-accent-foreground: 0.2 0.02 15;
+    --sidebar-border: 0.88 0.025 8;
+    --sidebar-ring: 0.62 0.118 5;
+
+    --burgundy: oklch(0.36 0.135 12);
+    --burgundy-deep: oklch(0.3 0.12 12);
+    --mauve: oklch(0.48 0.095 8);
+    --blush: oklch(0.94 0.022 5);
+    --blush-deep: oklch(0.88 0.038 5);
+    --rose-pink: oklch(0.62 0.118 5);
+    --light-pink: oklch(0.82 0.065 5);
+    --gold: oklch(0.72 0.095 65);
+    --gold-light: oklch(0.85 0.075 65);
+    --cream: oklch(0.97 0.008 5);
+    --deep-brown: oklch(0.2 0.02 15);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Figtree", sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+@keyframes float-heart {
+  0% {
+    transform: translateY(0) translateX(0) scale(1) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-100vh) translateX(var(--drift, 30px)) scale(0.5)
+      rotate(var(--rot, 20deg));
+    opacity: 0;
+  }
+}
+
+@keyframes shimmer-bokeh {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes flap-open {
+  0% {
+    transform: rotateX(0deg);
+  }
+  100% {
+    transform: rotateX(-180deg);
+  }
+}
+
+@keyframes string-light-flicker {
+  0%,
+  90%,
+  100% {
+    opacity: 1;
+  }
+  95% {
+    opacity: 0.4;
+  }
+}
+
+.letter-text {
+  font-family: "Figtree", sans-serif;
+  line-height: 1.9;
+  font-size: 1rem;
+}
+
+.script-font {
+  font-family: "Parisienne", cursive;
+}
+
+.serif-font {
+  font-family: "Playfair Display", serif;
+}
+
+.lined-paper {
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 31px,
+    oklch(0.82 0.065 5 / 0.35) 31px,
+    oklch(0.82 0.065 5 / 0.35) 32px
+  );
+  background-size: 100% 32px;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: oklch(0.94 0.022 5);
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(0.62 0.118 5);
+  border-radius: 3px;
+}
